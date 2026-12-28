@@ -1,0 +1,36 @@
+{
+  "habits": {
+    "example1": "運動",
+    "example2": "読書",
+    "example3": "趣味",
+    "example4": "デートの夜"
+  },
+  "templates": {
+    "advanced": {
+      "day": {
+        "monday": "月曜日のメモ用の追加ページ"
+      },
+      "retrospective": {
+        "wins": "今週うまくいったこと",
+        "discoveries": "新しい発見",
+        "fails": "うまくいかなかったことは？"
+      }
+    }
+  },
+  "month": {
+    "goal": "主な目標",
+    "notes": "メモ"
+  },
+  "todos": {
+    "example1": "旅行の計画を立てる",
+    "example2": "その他の TODO"
+  },
+  "special-dates": {
+    "example1": "特別な日 1",
+    "example2": "理由 #2 の特別な日",
+    "example3": "その他のお祝い",
+    "example4": "とても長い文章になっている、その他のお祝い",
+    "example5": "もう一つ追加しましょう",
+    "example6": "理由が尽きたのでとりあえずお祝い"
+  }
+}

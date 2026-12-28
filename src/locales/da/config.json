@@ -1,0 +1,36 @@
+{
+  "habits": {
+    "example1": "Træning",
+    "example2": "Bog",
+    "example3": "Hobby",
+    "example4": "Kæresteaften"
+  },
+  "templates": {
+    "advanced": {
+      "day": {
+        "monday": "Ekstra side til yderligere mandagsnoter"
+      },
+      "retrospective": {
+        "wins": "Ugens sejre",
+        "discoveries": "Nye opdagelser",
+        "fails": "Hvad gik ikke godt?"
+      }
+    }
+  },
+  "month": {
+    "goal": "Primært mål",
+    "notes": "Noter"
+  },
+  "todos": {
+    "example1": "Planlæg en tur",
+    "example2": "Et andet gøremål"
+  },
+  "special-dates": {
+    "example1": "Speciel dato 1",
+    "example2": "Speciel dato af årsag #2",
+    "example3": "En anden fejring",
+    "example4": "En anden fejring hvor teksten er meget lang og fylder mere",
+    "example5": "Lad os tilføje et punkt mere",
+    "example6": "Kan ikke finde på flere ting at fejre"
+  }
+}

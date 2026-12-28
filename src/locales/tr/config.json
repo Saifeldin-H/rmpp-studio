@@ -1,0 +1,36 @@
+{
+  "habits": {
+    "example1": "Egzersiz",
+    "example2": "Kitap",
+    "example3": "Hobi",
+    "example4": "Romantik akşam"
+  },
+  "templates": {
+    "advanced": {
+      "day": {
+        "monday": "Fazladan pazartesi notları için ek sayfa"
+      },
+      "retrospective": {
+        "wins": "Haftanın kazanımları",
+        "discoveries": "Yeni keşifler",
+        "fails": "Neler iyi gitmedi?"
+      }
+    }
+  },
+  "month": {
+    "goal": "Ana hedef",
+    "notes": "Notlar"
+  },
+  "todos": {
+    "example1": "Bir seyahat planla",
+    "example2": "Başka bir yapılacak"
+  },
+  "special-dates": {
+    "example1": "Özel gün 1",
+    "example2": "#2 numaralı neden için özel gün",
+    "example3": "Başka bir kutlama",
+    "example4": "Çok uzun olan başka bir kutlama",
+    "example5": "Bir tane daha ekleyelim",
+    "example6": "Neden kalmadığı için kutlama"
+  }
+}

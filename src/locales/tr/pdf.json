@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "H#",
+      "retrospective": "De"
+    },
+    "body": {
+      "retrospective": "D"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "Alışkanlıklar"
+      }
+    },
+    "week": {
+      "title": "Hafta"
+    },
+    "retrospective": {
+      "title": "Hafta değerlendirmesi"
+    },
+    "last": {
+      "title": "Şu adresten oluşturuldu: <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "Bu PDF'yi oraya yeniden yükleyerek onu oluştururken kullanılan yapılandırmayı geri getirebilir ve yeni yıl için benzer bir takvimi hızlıca oluşturabilirsiniz!"
+    }
+  }
+}

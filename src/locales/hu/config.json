@@ -1,0 +1,36 @@
+{
+  "habits": {
+    "example1": "Edzés",
+    "example2": "Könyv",
+    "example3": "Hobbi",
+    "example4": "Randevú"
+  },
+  "templates": {
+    "advanced": {
+      "day": {
+        "monday": "Extra oldal a hétfői jegyzeteknek"
+      },
+      "retrospective": {
+        "wins": "Heti sikerek",
+        "discoveries": "Új felfedezések",
+        "fails": "Mi nem sikerült jól?"
+      }
+    }
+  },
+  "month": {
+    "goal": "Fő cél",
+    "notes": "Jegyzetek"
+  },
+  "todos": {
+    "example1": "Utazás tervezése",
+    "example2": "Valamilyen más teendő"
+  },
+  "special-dates": {
+    "example1": "Különleges dátum 1",
+    "example2": "Különleges dátum a #2 ok miatt",
+    "example3": "Valamilyen más ünnepség",
+    "example4": "Valami más ünnepség, ami nagyon hosszú",
+    "example5": "Adjunk hozzá még egyet",
+    "example6": "Ünneplés, mert elfogytak az okok"
+  }
+}

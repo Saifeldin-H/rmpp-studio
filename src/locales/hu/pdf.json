@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "H#",
+      "retrospective": "Vi"
+    },
+    "body": {
+      "retrospective": "V"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "Szokások"
+      }
+    },
+    "week": {
+      "title": "Hét"
+    },
+    "retrospective": {
+      "title": "Heti visszatekintés"
+    },
+    "last": {
+      "title": "Generálva a következő weboldalon: <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "Ezt a PDF fájlt újra feltöltheted oda, hogy betöltsd ugyanazt a konfigurációt, amivel készült, és gyorsan generálj egy hasonló naptárt az új évre!"
+    }
+  }
+}

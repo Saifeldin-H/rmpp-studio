@@ -1,0 +1,171 @@
+import React from 'react';
+import Button from 'react-bootstrap/Button';
+import Dropdown from 'react-bootstrap/Dropdown';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import FormControl from 'react-bootstrap/FormControl';
+import InputGroup from 'react-bootstrap/InputGroup';
+import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
+import Popover from 'react-bootstrap/Popover';
+import Stack from 'react-bootstrap/Stack';
+import { Trans, useTranslation } from 'react-i18next';
+
+import PrefixIcon from '~/components/prefix-icon';
+import { ITINERARY_PREFIXES, type ItineraryPrefix, normalizePrefix } from '~/lib/itinerary-prefixes';
+import { ITINERARY_ITEM, ITINERARY_LINES, ITINERARY_NEW_PAGE, type ItineraryItem } from '~/lib/itinerary-utils';
+import DragHandle, { useSortableRow } from './drag-handle';
+import type { ListHandlers } from './types';
+
+const DATE_FORMATS_URL = 'https://day.js.org/docs/en/display/format#list-of-all-available-formats';
+
+type SortableItineraryRowProps = ItineraryItem & Pick<ListHandlers<ItineraryItem>, 'onChange' | 'onRemove'>;
+
+function SortableItineraryRow({
+  id,
+  type,
+  value,
+  prefix: storedPrefix,
+  onChange,
+  onRemove,
+}: SortableItineraryRowProps) {
+  const { t } = useTranslation('app');
+  const prefix = normalizePrefix(storedPrefix);
+  const { attributes, listeners, setNodeRef, style } = useSortableRow(id);
+
+  function prefixLabel(option: ItineraryPrefix) {
+    return option ? t(`configuration.itinerary.prefix.icon.${option}`) : t('configuration.itinerary.prefix.none');
+  }
+
+  function renderPrefixPicker() {
+    const selectedLabel = t('configuration.itinerary.prefix.selected', {
+      name: prefixLabel(prefix),
+    });
+    return (
+      <Dropdown>
+        <Dropdown.Toggle variant="outline-secondary" aria-label={selectedLabel} title={selectedLabel}>
+          <PrefixIcon prefix={prefix} />
+        </Dropdown.Toggle>
+        <Dropdown.Menu className="prefix-menu">
+          {ITINERARY_PREFIXES.map((option) => (
+            <Dropdown.Item
+              as="button"
+              type="button"
+              key={option || 'none'}
+              active={option === prefix}
+              onClick={() => onChange(id, { prefix: option })}
+              aria-label={prefixLabel(option)}
+              title={prefixLabel(option)}
+            >
+              <PrefixIcon prefix={option} />
+            </Dropdown.Item>
+          ))}
+        </Dropdown.Menu>
+      </Dropdown>
+    );
+  }
+
+  function renderDateTemplateHelp() {
+    const label = t('configuration.itinerary.dateTemplate.label');
+    const popover = (
+      <Popover>
+        <Popover.Header as="h3">{t('configuration.itinerary.dateTemplate.title')}</Popover.Header>
+        <Popover.Body>
+          <Trans
+            i18nKey="configuration.itinerary.dateTemplate.description"
+            t={t}
+            components={[
+              <code key="simple">{'{{date}}'}</code>,
+              <code key="formatted">{'{{date:YYYY-MM-DD}}'}</code>,
+              <a key="formats" href={DATE_FORMATS_URL} target="_blank" rel="noreferrer" />,
+            ]}
+          />
+        </Popover.Body>
+      </Popover>
+    );
+
+    return (
+      <OverlayTrigger trigger="click" placement="top" overlay={popover} rootClose>
+        <Button variant="outline-secondary" aria-label={label} title={label}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            width="16"
+            height="16"
+            fill="currentColor"
+            className="bi bi-info-circle"
+            viewBox="0 0 16 16"
+          >
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" />
+          </svg>
+        </Button>
+      </OverlayTrigger>
+    );
+  }
+
+  function renderItem() {
+    return (
+      <FormControl
+        placeholder={t('configuration.itinerary.placeholder.item')}
+        value={value}
+        onChange={(event) => onChange(id, { value: event.target.value })}
+        required
+      />
+    );
+  }
+
+  function renderNewPage() {
+    return <InputGroup.Text className="flex-grow-1">{t('configuration.itinerary.placeholder.page')}</InputGroup.Text>;
+  }
+
+  function renderLines() {
+    return (
+      <FloatingLabel className="flex-grow-1" controlId={id} label={t('configuration.itinerary.placeholder.lines')}>
+        <FormControl
+          placeholder={t('configuration.itinerary.placeholder.lines')}
+          type="number"
+          min={1}
+          max={50}
+          value={value}
+          onChange={(event) => onChange(id, { value: Number(event.target.value) })}
+          required
+        />
+      </FloatingLabel>
+    );
+  }
+
+  function renderRemoveButton() {
+    return (
+      <Button variant="outline-danger" onClick={() => onRemove(id)}>
+        {t('configuration.itinerary.button.remove')}
+      </Button>
+    );
+  }
+
+  function renderRow() {
+    switch (type) {
+      case ITINERARY_ITEM:
+        return renderItem();
+
+      case ITINERARY_NEW_PAGE:
+        return renderNewPage();
+
+      case ITINERARY_LINES:
+      default:
+        return renderLines();
+    }
+  }
+
+  return (
+    <Stack direction="horizontal" ref={setNodeRef} style={style}>
+      <DragHandle attributes={attributes} listeners={listeners} />
+      <InputGroup>
+        {type !== ITINERARY_NEW_PAGE && renderPrefixPicker()}
+        {renderRow()}
+        {type === ITINERARY_ITEM && renderDateTemplateHelp()}
+        {renderRemoveButton()}
+      </InputGroup>
+    </Stack>
+  );
+}
+
+export default React.memo(SortableItineraryRow);

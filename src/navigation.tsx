@@ -1,0 +1,87 @@
+import i18n, { changeLanguage } from 'i18next';
+import React from 'react';
+import Container from 'react-bootstrap/Container';
+import Form from 'react-bootstrap/Form';
+import Navbar from 'react-bootstrap/Navbar';
+import Stack from 'react-bootstrap/Stack';
+import { type WithTranslation, withTranslation } from 'react-i18next';
+
+import { type FullLocale, getFullySupportedLocales, getPartiallySupportedLocales } from '~/config/i18n';
+
+interface NavigationState {
+  language: string;
+}
+
+class Navigation extends React.Component<WithTranslation, NavigationState> {
+  state: NavigationState = {
+    language: i18n.language,
+  };
+
+  componentDidMount() {
+    i18n.on('languageChanged', this.handleLanguageChange);
+  }
+
+  componentWillUnmount() {
+    i18n.off('languageChanged', this.handleLanguageChange);
+  }
+
+  handleLanguageSelection = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const newLanguage = event.target.value;
+    changeLanguage(newLanguage);
+  };
+
+  handleLanguageChange = (newLanguage: string) => {
+    this.setState({ language: newLanguage });
+  };
+
+  renderLanguageOption = (language: FullLocale) => {
+    return (
+      <option key={language} value={language}>
+        {this.props.t(`language.${language}`)}
+      </option>
+    );
+  };
+
+  renderPartialLanguageOption = ({ key, name }: { key: string; name: string }) => {
+    return (
+      <option key={key} value={key}>
+        {name}
+      </option>
+    );
+  };
+
+  render() {
+    const { t } = this.props;
+    return (
+      <Navbar bg="body-tertiary" expand="md">
+        <Container fluid>
+          <Navbar.Brand href="/">Remarkable Template Studio</Navbar.Brand>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Stack direction="horizontal" className="ms-auto">
+              <Form.Label column className="me-3 mt-0" htmlFor="languagePicker">
+                {t('language.label')}
+              </Form.Label>
+              <Form.Select
+                id="languagePicker"
+                aria-label={t('language.label')}
+                className="language-select"
+                value={this.state.language}
+                onChange={this.handleLanguageSelection}
+              >
+                <optgroup label={t('language.full')}>
+                  {getFullySupportedLocales().map(this.renderLanguageOption)}
+                </optgroup>
+                <optgroup label={t('language.partial')}>
+                  {getPartiallySupportedLocales().map(this.renderPartialLanguageOption)}
+                </optgroup>
+              </Form.Select>
+            </Stack>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
+    );
+  }
+}
+
+export default withTranslation(['app'])(Navigation);

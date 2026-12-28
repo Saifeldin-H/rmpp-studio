@@ -1,0 +1,36 @@
+{
+  "habits": {
+    "example1": "Sport",
+    "example2": "Lesen",
+    "example3": "Hobby",
+    "example4": "Zeit für Zwei"
+  },
+  "templates": {
+    "advanced": {
+      "day": {
+        "monday": "Extraseite für zusätzliche Notizen am Montag"
+      },
+      "retrospective": {
+        "wins": "Erfolge der Woche",
+        "discoveries": "Neue Erkenntnisse",
+        "fails": "Was hat nicht geklappt?"
+      }
+    }
+  },
+  "month": {
+    "goal": "Hauptziel",
+    "notes": "Notizen"
+  },
+  "todos": {
+    "example1": "Eine Reise planen",
+    "example2": "Noch eine Aufgabe"
+  },
+  "special-dates": {
+    "example1": "Besonderes Datum 1",
+    "example2": "Besonderes Datum aus Grund #2",
+    "example3": "Irgendeine andere Feier",
+    "example4": "Noch eine andere Feier, die ziemlich lang ist",
+    "example5": "Fügen wir noch eine hinzu",
+    "example6": "Feier, weil die Gründe ausgegangen sind"
+  }
+}

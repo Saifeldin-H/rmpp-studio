@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "U#",
+      "retrospective": "TB"
+    },
+    "body": {
+      "retrospective": "T"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "Vaner"
+      }
+    },
+    "week": {
+      "title": "Uge"
+    },
+    "retrospective": {
+      "title": "Tilbageblik for ugen"
+    },
+    "last": {
+      "title": "Genereret ved hjælp af <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "Du kan overføre denne PDF dertil igen for at indlæse den samme konfiguration, den blev lavet med, og hurtigt generere en lignende kalender til det nye år!"
+    }
+  }
+}

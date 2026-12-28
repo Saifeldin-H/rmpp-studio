@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "T#",
+      "retrospective": "Re"
+    },
+    "body": {
+      "retrospective": "R"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "Zvyky"
+      }
+    },
+    "week": {
+      "title": "Týden"
+    },
+    "retrospective": {
+      "title": "Týdenní retrospektiva"
+    },
+    "last": {
+      "title": "Vygenerováno pomocí <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "Tento soubor PDF tam můžete znovu nahrát a načíst stejné nastavení, se kterým byl vytvořen, a rychle si tak vygenerovat podobný kalendář na nový rok!"
+    }
+  }
+}

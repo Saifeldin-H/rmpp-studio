@@ -1,0 +1,72 @@
+import React from 'react';
+import Button from 'react-bootstrap/Button';
+import Spinner from 'react-bootstrap/Spinner';
+import Stack from 'react-bootstrap/Stack';
+import { type WithTranslation, withTranslation } from 'react-i18next';
+
+import PdfPreview from '~/components/pdf-preview';
+import PdfProgress from '~/components/pdf-progress';
+
+export interface PreviewProps {
+  blobUrl: string | null;
+  expectedTime: number;
+  isGeneratingPdf: boolean;
+  isGeneratingPreview: boolean;
+  onDownload: () => void;
+}
+
+type PdfPreviewCardProps = WithTranslation & PreviewProps;
+
+class PdfPreviewCard extends React.PureComponent<PdfPreviewCardProps> {
+  renderPdfPreview(blobUrl: string) {
+    const { isGeneratingPdf, onDownload, t } = this.props;
+    return (
+      <Stack direction="vertical" className="min-h-0">
+        <PdfPreview blobUrl={blobUrl} title={t('preview.viewer-title')} />
+        <Stack direction="vertical" gap={2} className="py-3 flex-grow-0 flex-shrink-0">
+          <Button variant="secondary" disabled={isGeneratingPdf} onClick={onDownload}>
+            {isGeneratingPdf ? (
+              <>
+                <Spinner as="span" animation="border" size="sm" role="status" aria-hidden="true" className="me-1" />
+                {t('preview.generating.full')}
+              </>
+            ) : (
+              t('configuration.button.download')
+            )}
+          </Button>
+          {isGeneratingPdf && <PdfProgress expectedTime={this.props.expectedTime} />}
+        </Stack>
+      </Stack>
+    );
+  }
+
+  renderNoPreview() {
+    const { t, isGeneratingPreview } = this.props;
+
+    if (isGeneratingPreview) {
+      return (
+        <div className="flex-grow-1 d-flex align-items-center justify-content-center">
+          <Spinner animation="border" role="status" size="sm" className="me-1" />
+          {t('preview.generating.preview')}
+        </div>
+      );
+    }
+    return (
+      <Stack direction="vertical" className="align-items-center justify-content-center text-center">
+        <p className="lead">{t('preview.empty.title')}</p>
+        <p>{t('preview.empty.subtitle')}</p>
+      </Stack>
+    );
+  }
+
+  render() {
+    const { blobUrl } = this.props;
+    if (blobUrl) {
+      return this.renderPdfPreview(blobUrl);
+    }
+
+    return this.renderNoPreview();
+  }
+}
+
+export default withTranslation('app')(PdfPreviewCard);

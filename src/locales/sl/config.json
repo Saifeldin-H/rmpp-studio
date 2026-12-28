@@ -1,0 +1,36 @@
+{
+  "habits": {
+    "example1": "Vadba",
+    "example2": "Knjiga",
+    "example3": "Konjiček",
+    "example4": "Zmenek"
+  },
+  "templates": {
+    "advanced": {
+      "day": {
+        "monday": "Dodatna stran za ponedeljkove zapiske"
+      },
+      "retrospective": {
+        "wins": "Tedenski uspehi",
+        "discoveries": "Nova spoznanja",
+        "fails": "Kaj ni šlo dobro?"
+      }
+    }
+  },
+  "month": {
+    "goal": "Glavni cilj",
+    "notes": "Zapiski"
+  },
+  "todos": {
+    "example1": "Načrtuj potovanje",
+    "example2": "Kakšno drugo opravilo"
+  },
+  "special-dates": {
+    "example1": "Posebni datum 1",
+    "example2": "Posebni datum iz razloga #2",
+    "example3": "Kakšno drugo praznovanje",
+    "example4": "Kakšno drugo praznovanje, ki je zelo dolgo",
+    "example5": "Dodajmo še enega",
+    "example6": "Praznovanje, ker so zmanjkali razlogi"
+  }
+}

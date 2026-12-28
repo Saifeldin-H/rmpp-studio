@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "V#",
+      "retrospective": "Re"
+    },
+    "body": {
+      "retrospective": "R"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "Vanor"
+      }
+    },
+    "week": {
+      "title": "Vecka"
+    },
+    "retrospective": {
+      "title": "Reflektion för vecka"
+    },
+    "last": {
+      "title": "Skapad med <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "Du kan ladda upp den här PDF-filen där igen för att läsa in samma konfiguration som användes när den skapades och snabbt generera en liknande kalender för det nya året!"
+    }
+  }
+}

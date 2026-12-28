@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "W#",
+      "retrospective": "Re"
+    },
+    "body": {
+      "retrospective": "R"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "Gewohnheiten"
+      }
+    },
+    "week": {
+      "title": "Woche"
+    },
+    "retrospective": {
+      "title": "Rückschau auf Woche"
+    },
+    "last": {
+      "title": "Erzeugt mit <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "Du kannst dieses PDF dort wieder hochladen, um dieselbe Konfiguration zu laden, mit der es erstellt wurde, und schnell einen ähnlichen Kalender für das neue Jahr zu erzeugen!"
+    }
+  }
+}

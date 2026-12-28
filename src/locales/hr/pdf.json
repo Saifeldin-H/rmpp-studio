@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "T#",
+      "retrospective": "Re"
+    },
+    "body": {
+      "retrospective": "R"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "Navike"
+      }
+    },
+    "week": {
+      "title": "Tjedan"
+    },
+    "retrospective": {
+      "title": "Tjedna retrospektiva"
+    },
+    "last": {
+      "title": "Izrađeno korištenjem <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "Ovaj PDF možete ondje ponovno učitati kako biste preuzeli istu konfiguraciju s kojom je izrađen i brzo napravili sličan kalendar za novu godinu!"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "loading": "Carregando...",
+  "download-ready": "Baixe agora!",
+  "navigation": {
+    "home": "Início",
+    "configuration": "Crie seu calendário",
+    "features": "Recursos",
+    "faq": "FAQ"
+  },
+  "language": {
+    "label": "Idioma",
+    "full": "Idiomas totalmente traduzidos",
+    "partial": "Apenas dias da semana e meses"
+  },
+  "configuration": {
+    "selector": {
+      "label": "Início",
+      "template": {
+        "label": "Comece selecionando um modelo:",
+        "basic": {
+          "label": "Básico",
+          "description": "Configurações padrão - bom ponto de partida."
+        },
+        "advanced": {
+          "label": "Avançado",
+          "description": "Expande o modelo Básico adicionando itinerários individuais aos dias."
+        },
+        "blank": {
+          "label": "Vazio",
+          "description": "Baseado no modelo Básico, mas com hábitos, tarefas, datas especiais etc. vazios."
+        },
+        "minimalistic": {
+          "label": "Minimalista",
+          "description": "Desabilita tudo, menos as visões gerais da semana."
+        }
+      },
+      "upload": {
+        "label": "Ou envie um PDF do ReCalendar gerado anteriormente para usar a configuração dele:",
+        "loading": "Lendo a configuração do arquivo PDF, por favor aguarde...",
+        "error": "Não foi possível carregar uma configuração do ReCalendar desse arquivo PDF - você tem certeza de que ele foi gerado neste site?",
+        "success": "Configuração carregada do PDF - bem-vindo(a) de volta!",
+        "password": {
+          "required": "Este PDF está protegido por senha. Digite a senha dele para ler a configuração.",
+          "wrong": "Essa senha não funcionou - tente novamente.",
+          "label": "Senha do PDF",
+          "unlock": "Desbloquear",
+          "reused": "A senha do PDF foi preenchida para você, então o próximo calendário que você gerar será protegido com a mesma senha."
+        }
+      }
+    },
+    "general": {
+      "label": "Opções gerais",
+      "device": "Dispositivo",
+      "dpi": "DPI",
+      "resolution": "Resolução",
+      "font": "Fonte",
+      "year": "Ano",
+      "left-handed": {
+        "label": "Versão para canhotos",
+        "description": "Otimiza o layout para o uso com a mão esquerda."
+      },
+      "sidebar": {
+        "label": "Deixar espaço permanente para a barra de ferramentas",
+        "description": "Se você prefere manter a barra de ferramentas sempre aberta, marque esta opção para garantir que o conteúdo do calendário nunca seja coberto por ela.",
+        "position": {
+          "label": "Posição da barra de ferramentas",
+          "left": "Esquerda",
+          "right": "Direita",
+          "top": "Superior",
+          "bottom": "Inferior"
+        },
+        "offset": {
+          "label": "Tamanho da barra de ferramentas",
+          "description": "Quanto espaço reservar para a barra de ferramentas, em pontos. Já vem preenchido com um valor que funciona para o dispositivo selecionado - ajuste-o se a barra ainda cobrir o conteúdo do calendário."
+        }
+      },
+      "starting-month": {
+        "label": "Mês inicial",
+        "description": "O primeiro mês do calendário gerado. Escolha algo como outubro se você quer que o calendário cubra um semestre em vez de um ano civil."
+      },
+      "month-count": {
+        "label": "Número de meses",
+        "description": "Para quantos meses o calendário deve ser gerado."
+      },
+      "first-day-of-week": "Primeiro dia da semana",
+      "weekend": "Fim de semana",
+      "lines": {
+        "title": "Linhas dos itinerários",
+        "description": "O pautado usado nos itinerários - nas páginas dos dias, nas retrospectivas da semana, nas visões gerais do mês e nas notas do ano."
+      },
+      "line-style": {
+        "label": "Estilo",
+        "description": "Igual ao pautado de um caderno de papel.",
+        "lined": "Pautado",
+        "grid": "Quadriculado",
+        "dot_grid": "Pontilhado",
+        "blank": "Sem pauta"
+      },
+      "line-height": {
+        "label": "Altura da linha",
+        "description": "Altura de cada linha nos itinerários. O texto e os ícones são dimensionados junto com ela, que também define o espaçamento vertical da grade e dos pontos."
+      },
+      "line-spacing": {
+        "label": "Espaçamento da grade",
+        "description": "Distância horizontal entre as linhas ou os pontos da grade, nas mesmas unidades da altura da linha. Deixe em 0 para acompanhar a altura da linha e obter células quadradas. A grade sempre começa a um espaçamento da borda, do mesmo jeito que cadernos de papel mantêm uma margem."
+      },
+      "line-opacity": {
+        "label": "Opacidade",
+        "description": "O quanto as linhas e os pontos ficam visíveis. 0 % os esconde por completo, 100 % os deixa totalmente pretos."
+      },
+      "password": {
+        "title": "Proteção por senha",
+        "description": "Exige uma senha para abrir o PDF gerado, de modo que o calendário continue privado caso o dispositivo em que ele está seja compartilhado ou perdido.",
+        "label": "Senha",
+        "show": "Mostrar",
+        "hide": "Ocultar",
+        "warning": "Anote esta senha em um lugar seguro. O ReCalendar roda inteiramente no seu navegador e não armazena dados de usuário, então ninguém - nem nós - consegue recuperá-la ou redefini-la, e um calendário protegido não pode ser aberto sem ela. A senha propositalmente não é salva dentro do PDF, então você vai precisar digitá-la de novo na próxima vez que gerar um calendário.",
+        "preview": {
+          "label": "Proteger a prévia também",
+          "description": "Deixe ligado para conferir se a senha funciona antes de colocar o calendário no seu dispositivo. Desligue se você ainda está ajustando as coisas e não quer digitar a senha no leitor de PDF a cada prévia."
+        }
+      }
+    },
+    "button": {
+      "refresh": "Atualizar prévia",
+      "download": "Gerar o calendário completo e baixar",
+      "generating": "Gerando, por favor aguarde..."
+    },
+    "itinerary": {
+      "empty": "Itinerário vazio",
+      "dateTemplate": {
+        "label": "Ajuda sobre formatação de datas",
+        "title": "Modelos de data",
+        "description": "Insira datas formatadas usando <0/> ou <1/>. Veja os <2>formatos disponíveis</2>."
+      },
+      "placeholder": {
+        "lines": "Número de linhas",
+        "page": "Nova quebra de página",
+        "item": "Item do itinerário"
+      },
+      "prefix": {
+        "selected": "Prefixo de linha: {{name}}",
+        "none": "Sem prefixo",
+        "icon": {
+          "square": "Caixa de seleção",
+          "square-check-big": "Caixa marcada",
+          "circle": "Círculo",
+          "circle-dot": "Ponto",
+          "arrow-right": "Seta",
+          "chevron-right": "Ângulo",
+          "star": "Estrela",
+          "heart": "Coração"
+        }
+      },
+      "button": {
+        "copy": "Copiar este itinerário para todos os outros dias",
+        "remove": "Remover",
+        "item": "Adicionar item de itinerário",
+        "page": "Iniciar uma nova página",
+        "lines": "Adicionar linhas vazias"
+      }
+    },
+    "items-list": {
+      "button": {
+        "item": "Adicionar item",
+        "remove": "Remover",
+        "reorder": "Reordenar"
+      },
+      "empty": "Lista vazia",
+      "placeholder": "Item"
+    },
+    "toggle-form": {
+      "enabled": "Habilitado",
+      "disabled": "Desabilitado"
+    },
+    "year": {
+      "notes": {
+        "title": "Notas do ano",
+        "description": "As notas do ano são o espaço para definir metas, planos e sonhos para o ano que vem. Uma página é adicionada no começo do calendário e outra antes de cada novo ano que ele abrange.",
+        "itinerary": {
+          "title": "Itinerário"
+        }
+      }
+    },
+    "month": {
+      "title": "Visão geral do mês",
+      "description": "A visão geral do mês é um espaço para definir metas para o próximo mês, acompanhar hábitos e fazer outros planos.",
+      "habits": {
+        "title": "Hábitos"
+      },
+      "itinerary": {
+        "title": "Itinerário"
+      }
+    },
+    "week": {
+      "title": "Visão geral da semana",
+      "description": "A visão geral da semana dá uma visão mais ampla da semana para facilitar o planejamento.",
+      "todos": {
+        "title": "Tarefas"
+      },
+      "retrospective": {
+        "title": "Retrospectiva da semana",
+        "description": "A retrospectiva da semana é um espaço para refletir sobre a semana passada - como ela foi, o que você aprendeu, o que dá para melhorar na próxima semana?",
+        "itinerary": {
+          "title": "Itinerário"
+        }
+      }
+    },
+    "day": {
+      "title": "Itinerários do dia"
+    },
+    "special-dates": {
+      "title": "Datas especiais",
+      "description": "Adicione aqui seus aniversários, celebrações, eventos etc. para receber lembretes deles nas visões gerais da semana e nas páginas dos dias à medida que se aproximam.",
+      "empty": "Sem datas",
+      "placeholder": "Qual a ocasião?",
+      "manual": {
+        "heading": "Adicionar uma data manualmente"
+      },
+      "holidays": {
+        "heading": "Importar feriados nacionais",
+        "description_one": "Escolha um país para importar os feriados dele do ano ({{years}}) que seu calendário abrange.",
+        "description_many": "Escolha um país para importar os feriados dele dos anos ({{years}}) que seu calendário abrange.",
+        "description_other": "Escolha um país para importar os feriados dele dos anos ({{years}}) que seu calendário abrange.",
+        "country-placeholder": "Selecione um país...",
+        "countries-loading": "Carregando a lista de países...",
+        "countries-error": "Não foi possível carregar a lista de países. Verifique sua conexão e tente novamente.",
+        "names": {
+          "english": "Nomes em inglês",
+          "local": "Nomes locais"
+        },
+        "deduplicate": {
+          "label": "Pular duplicatas",
+          "help": "Quando ligado, um feriado que já exista no mesmo dia (comparado pelo nome em inglês) não será adicionado de novo. Desligue se você quiser o mesmo feriado em mais de um idioma - útil se você está aprendendo um idioma ou tem dupla cidadania."
+        },
+        "button": "Importar",
+        "loading": "Buscando os feriados, por favor aguarde...",
+        "error": "Não foi possível carregar os feriados deste país. Tente novamente.",
+        "year-unavailable": "Desculpe, os feriados só estão disponíveis para os anos {{years}}.",
+        "success_zero": "Nenhum feriado novo importado de {{country}}.",
+        "success_one": "{{count}} feriado importado de {{country}}.",
+        "success_many": "{{count}} feriados importados de {{country}}.",
+        "success_other": "{{count}} feriados importados de {{country}}.",
+        "skipped_one": "{{count}} duplicata ignorada.",
+        "skipped_many": "{{count}} duplicatas ignoradas.",
+        "skipped_other": "{{count}} duplicatas ignoradas.",
+        "attribution": "Dados de feriados fornecidos por <tallyfy>Tallyfy</tallyfy>."
+      },
+      "upload": {
+        "label": "Importar de um arquivo .ics:",
+        "loading": "Lendo as datas especiais do arquivo ICalendar, por favor aguarde...",
+        "error": "Não foi possível carregar alguns eventos do ICalendar - tente exportar o arquivo .ics novamente do seu aplicativo de calendário.",
+        "success": "Datas especiais carregadas do arquivo ICalendar."
+      },
+      "type": {
+        "event": "Evento",
+        "holiday": "Feriado"
+      },
+      "button": {
+        "item": "Adicionar data",
+        "remove": "Remover"
+      }
+    },
+    "generation-description": "A geração do PDF é feita inteiramente no seu navegador - nenhum dado é enviado aos nossos servidores!"
+  },
+  "preview": {
+    "title": "Prévia do calendário",
+    "subtitle": "(apenas o primeiro mês é renderizado para a prévia)",
+    "viewer-title": "Prévia do PDF",
+    "generating": {
+      "full": "Gerando o calendário completo - isso pode levar mais de um minuto...",
+      "preview": "Gerando a prévia, por favor aguarde - isso pode levar um minuto."
+    },
+    "empty": {
+      "title": "Use o formulário de configuração para criar seu calendário personalizado.",
+      "subtitle": "A prévia vai aparecer aqui."
+    }
+  }
+}

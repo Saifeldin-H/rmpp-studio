@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "週#",
+      "retrospective": "振"
+    },
+    "body": {
+      "retrospective": "振"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "習慣"
+      }
+    },
+    "week": {
+      "title": "週"
+    },
+    "retrospective": {
+      "title": "週の振り返り"
+    },
+    "last": {
+      "title": "<recalendar>https://recalendar.me/</recalendar> で生成しました",
+      "subtitle": "この PDF をもう一度そこにアップロードすると、作成時と同じ設定を読み込んで、新しい年のカレンダーをすばやく生成できます！"
+    }
+  }
+}

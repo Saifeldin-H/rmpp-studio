@@ -1,0 +1,28 @@
+{
+  "calendar": {
+    "header": {
+      "week-number": "ש#",
+      "retrospective": "רט"
+    },
+    "body": {
+      "retrospective": "ר"
+    }
+  },
+  "page": {
+    "month": {
+      "habits": {
+        "title": "הרגלים"
+      }
+    },
+    "week": {
+      "title": "שבוע"
+    },
+    "retrospective": {
+      "title": "רטרוספקטיבה לשבוע"
+    },
+    "last": {
+      "title": "נוצר באמצעות <recalendar>https://recalendar.me/</recalendar>",
+      "subtitle": "אתה יכול להעלות את ה-PDF הזה לשם שוב כדי לטעון את אותה תצורה ששימשה ליצירתו וליצור במהירות יומן דומה לשנה החדשה!"
+    }
+  }
+}
