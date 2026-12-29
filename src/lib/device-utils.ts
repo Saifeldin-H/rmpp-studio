@@ -1,6 +1,7 @@
 export const REMARKABLE = 'ReMarkable 1 & 2';
 export const REMARKABLE_PAPER_PRO = 'ReMarkable Paper Pro';
 export const REMARKABLE_PAPER_PRO_MOVE = 'ReMarkable Paper Pro Move';
+export const BOOX_GO_10_3 = 'BOOX Go 10.3';
 const SUPERNOTE_A5_X = 'Supernote A5 X';
 const SUPERNOTE_NOMAD = 'Supernote Nomad';
 const SUPERNOTE_MANTA = 'Supernote Manta';
@@ -35,6 +36,7 @@ export const AVAILABLE_DEVICES = [
   REMARKABLE_PAPER_PRO,
   REMARKABLE_PAPER_PRO_MOVE,
   REMARKABLE,
+  BOOX_GO_10_3,
   SUPERNOTE_A5_X,
   SUPERNOTE_NOMAD,
   SUPERNOTE_MANTA,
@@ -53,6 +55,12 @@ export function getPageProperties(device: string): PageProperties {
       return {
         dpi: 229,
         pageSize: [1696, 954],
+      };
+
+    case BOOX_GO_10_3:
+      return {
+        dpi: 300,
+        pageSize: [1860, 2480],
       };
 
     case SUPERNOTE_NOMAD:
