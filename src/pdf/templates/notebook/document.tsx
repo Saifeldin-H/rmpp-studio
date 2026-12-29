@@ -272,14 +272,13 @@ function createIndexStyles(theme: ColorTheme, isThreeDigit: boolean) {
   });
 }
 
-function createSectionStyles(theme: ColorTheme, isLeftHanded: boolean, isThreeDigit: boolean) {
+function createSectionStyles(theme: ColorTheme, isLeftHanded: boolean) {
   return StyleSheet.create({
     header: {
       height: SECTION_HEADER_HEIGHT,
       minHeight: SECTION_HEADER_HEIGHT,
       flexDirection: isLeftHanded ? 'row-reverse' : 'row',
       alignItems: 'center',
-      justifyContent: 'space-between',
       paddingHorizontal: 10,
       borderBottom: `1 solid ${theme.border}`,
       backgroundColor: '#FFFFFF',
@@ -290,13 +289,6 @@ function createSectionStyles(theme: ColorTheme, isLeftHanded: boolean, isThreeDi
       flex: 1,
       minWidth: 0,
     },
-    headerRight: {
-      flexDirection: isLeftHanded ? 'row-reverse' : 'row',
-      alignItems: 'center',
-      flexShrink: 0,
-      marginLeft: isLeftHanded ? 0 : 8,
-      marginRight: isLeftHanded ? 8 : 0,
-    },
     indexLink: {
       fontSize: 8,
       fontWeight: 'bold',
@@ -305,21 +297,6 @@ function createSectionStyles(theme: ColorTheme, isLeftHanded: boolean, isThreeDi
       color: theme.textMuted,
       marginRight: isLeftHanded ? 0 : 8,
       marginLeft: isLeftHanded ? 8 : 0,
-    },
-    badge: {
-      minWidth: isThreeDigit ? 26 : 21,
-      backgroundColor: theme.accent,
-      borderRadius: 2,
-      paddingHorizontal: 4,
-      paddingVertical: 2,
-      alignItems: 'center',
-      marginRight: isLeftHanded ? 0 : 6,
-      marginLeft: isLeftHanded ? 6 : 0,
-    },
-    badgeText: {
-      fontSize: 7.5,
-      fontWeight: 'bold',
-      color: theme.accentText,
     },
     sectionTitle: {
       fontSize: 12.5,
@@ -333,22 +310,6 @@ function createSectionStyles(theme: ColorTheme, isLeftHanded: boolean, isThreeDi
       height: 15,
       borderBottom: `0.75 solid ${theme.borderSubtle}`,
       marginHorizontal: 4,
-    },
-    navArrow: {
-      fontSize: 11,
-      fontWeight: 'bold',
-      textDecoration: 'none',
-      color: theme.textMuted,
-      paddingHorizontal: 4,
-    },
-    hiddenArrow: {
-      opacity: 0,
-    },
-    pageNumber: {
-      fontSize: 8.5,
-      color: theme.textMuted,
-      marginLeft: isLeftHanded ? 0 : 4,
-      marginRight: isLeftHanded ? 4 : 0,
     },
     body: {
       flex: 1,
@@ -564,20 +525,15 @@ class NotebookPdfDocument extends React.Component<PdfDocumentProps<NotebookData>
     metrics: IndexLayoutMetrics,
   ) {
     const { base, data, isPreview } = this.props;
-    const totalTopics = data.sections.length;
-    const styles = createSectionStyles(theme, base.isLeftHanded, totalTopics >= 100);
+    const styles = createSectionStyles(theme, base.isLeftHanded);
     const tabs = buildTabs(data, section.id);
     const renderedCount = isPreview ? 1 : section.pageCount;
-    const badgeLabel = formatTopicNumber(sectionIndex, totalTopics);
     const targetIndexPage = Math.floor(sectionIndex / metrics.rowsPerPage) + 1;
     const hasTitle = section.title.trim().length > 0;
     const effectiveLayout = resolveSectionLayout(section.layout, base.lineStyle);
     const pages: React.ReactElement[] = [];
 
     for (let pageNum = 1; pageNum <= renderedCount; pageNum++) {
-      const hasPrev = pageNum > 1;
-      const hasNext = pageNum < renderedCount;
-
       pages.push(
         <PageShell
           key={sectionPageId(section.id, pageNum)}
@@ -594,37 +550,11 @@ class NotebookPdfDocument extends React.Component<PdfDocumentProps<NotebookData>
                     ← Index
                   </Link>
                 )}
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{badgeLabel}</Text>
-                </View>
                 {hasTitle ? (
                   <Text style={styles.sectionTitle}>{section.title}</Text>
                 ) : (
                   <View style={styles.blankTitleLine} />
                 )}
-              </View>
-              <View style={styles.headerRight}>
-                {renderedCount > 1 &&
-                  (hasPrev ? (
-                    <Link src={'#' + sectionPageId(section.id, pageNum - 1)} style={styles.navArrow}>
-                      «
-                    </Link>
-                  ) : (
-                    <Text style={[styles.navArrow, styles.hiddenArrow]}>«</Text>
-                  ))}
-                {data.showPageNumbers && (
-                  <Text style={styles.pageNumber}>
-                    Page {pageNum} / {section.pageCount}
-                  </Text>
-                )}
-                {renderedCount > 1 &&
-                  (hasNext ? (
-                    <Link src={'#' + sectionPageId(section.id, pageNum + 1)} style={styles.navArrow}>
-                      »
-                    </Link>
-                  ) : (
-                    <Text style={[styles.navArrow, styles.hiddenArrow]}>»</Text>
-                  ))}
               </View>
             </View>
           )}

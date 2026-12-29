@@ -378,14 +378,6 @@ function NotebookSettingsForm({ base, data, onChange }: TemplateSettingsFormProp
                 checked={data.showSectionHeader}
                 onChange={(event) => onChange((prev) => ({ ...prev, showSectionHeader: event.target.checked }))}
               />
-              <Form.Check
-                id="notebookShowPageNumbers"
-                type="checkbox"
-                label="Show page numbers in topic header"
-                disabled={!data.showSectionHeader}
-                checked={data.showPageNumbers}
-                onChange={(event) => onChange((prev) => ({ ...prev, showPageNumbers: event.target.checked }))}
-              />
             </div>
 
             {data.showIndex && (

@@ -43,7 +43,6 @@ export interface NotebookData {
   indexColumns: NotebookIndexColumns;
   tabPlacement: NotebookTabPlacement;
   showSectionHeader: boolean;
-  showPageNumbers: boolean;
   sections: NotebookSection[];
 }
 
@@ -148,7 +147,6 @@ function getDefaultNotebookDataInput(): NotebookDataInput {
     indexColumns: 'auto',
     tabPlacement: 'side',
     showSectionHeader: true,
-    showPageNumbers: true,
     sections: createUntitledSections(8, 10, PAGE_LAYOUT_INHERIT),
   };
 }
@@ -178,7 +176,6 @@ export function createNotebookData(overrides: Partial<NotebookDataInput> = {}): 
     indexColumns: normalizeIndexColumns(input.indexColumns),
     tabPlacement,
     showSectionHeader: Boolean(input.showSectionHeader),
-    showPageNumbers: Boolean(input.showPageNumbers),
     sections,
   };
 }
@@ -226,7 +223,6 @@ export function normalizeNotebookData(raw: unknown): NotebookData {
     indexColumns: normalizeIndexColumns(record.indexColumns),
     tabPlacement: normalizeTabPlacement(record.tabPlacement),
     showSectionHeader: typeof record.showSectionHeader === 'boolean' ? record.showSectionHeader : true,
-    showPageNumbers: typeof record.showPageNumbers === 'boolean' ? record.showPageNumbers : true,
     sections,
   });
 }
