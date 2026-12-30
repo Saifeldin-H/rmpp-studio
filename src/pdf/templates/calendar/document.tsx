@@ -18,7 +18,7 @@ class CalendarPdfDocument extends React.Component<PdfDocumentProps<CalendarData>
     return toCalendarPdfConfig(this.props.base, this.props.data, this.props.isPreview);
   }
 
-  renderWeek(startOfWeek: Dayjs, endDate: Dayjs, config: CalendarPdfConfig) {
+  renderWeek(startOfWeek: Dayjs, endDate: Dayjs, config: CalendarPdfConfig, isSingleMonth: boolean) {
     const weekPages: React.ReactElement[] = [];
     let currentDate = startOfWeek.clone();
     const endOfWeek = startOfWeek.add(1, 'weeks');
@@ -32,7 +32,12 @@ class CalendarPdfDocument extends React.Component<PdfDocumentProps<CalendarData>
       ) {
         weekPages.push(<YearNotesPage key={'year-notes-' + currentDate.year()} date={currentDate} config={config} />);
       }
-      if (config.isMonthOverviewEnabled && currentDate.date() === 1) {
+      if (
+        !isSingleMonth &&
+        config.isMonthOverviewEnabled &&
+        currentDate.date() === 1 &&
+        currentDate.isBefore(endDate)
+      ) {
         weekPages.push(
           <MonthOverviewPage key={'month-overview-' + currentDate.unix()} date={currentDate} config={config} />,
         );
@@ -52,21 +57,30 @@ class CalendarPdfDocument extends React.Component<PdfDocumentProps<CalendarData>
 
   renderCalendar(config: CalendarPdfConfig) {
     const { year, monthCount } = config;
+    const isSingleMonth = monthCount === 1;
     const pageList: React.ReactElement[] = [];
     let currentDate = getCalendarStartDate(config);
     const endDate = currentDate.add(monthCount, 'months');
     const renderedEndDate = currentDate.add(getRenderedMonthCount(config), 'months');
 
-    pageList.push(
-      <YearOverviewPage key={'year-overview-' + year} startDate={currentDate} endDate={endDate} config={config} />,
-    );
-    if (config.isYearNotesEnabled) {
-      pageList.push(<YearNotesPage key={'year-notes-' + year} date={currentDate} config={config} />);
+    if (isSingleMonth) {
+      if (config.isMonthOverviewEnabled) {
+        pageList.push(
+          <MonthOverviewPage key={'month-overview-' + currentDate.unix()} date={currentDate} config={config} />,
+        );
+      }
+    } else {
+      pageList.push(
+        <YearOverviewPage key={'year-overview-' + year} startDate={currentDate} endDate={endDate} config={config} />,
+      );
+      if (config.isYearNotesEnabled) {
+        pageList.push(<YearNotesPage key={'year-notes-' + year} date={currentDate} config={config} />);
+      }
     }
 
     currentDate = currentDate.startOf('week');
     while (currentDate.isBefore(renderedEndDate)) {
-      pageList.push(this.renderWeek(currentDate, renderedEndDate, config));
+      pageList.push(this.renderWeek(currentDate, renderedEndDate, config, isSingleMonth));
       currentDate = currentDate.add(1, 'weeks');
     }
 

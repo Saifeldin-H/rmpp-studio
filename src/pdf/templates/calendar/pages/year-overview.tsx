@@ -8,7 +8,7 @@ import MiniCalendar, { HIGHLIGHT_NONE, MINI_CALENDAR_WIDTH } from '~/pdf/primiti
 import { type Style, sidebarPadding } from '~/pdf/styles';
 import { createMiniCalendarLinks, yearNotesLink, yearOverviewLink } from '~/pdf/templates/calendar/links';
 import { getAvailableWidth, isInCalendarRange, isRenderedMonth } from '~/pdf/templates/calendar/utils';
-import type { CalendarPdfConfig } from '~/templates/calendar/config';
+import { type CalendarPdfConfig, getQuarterLabel } from '~/templates/calendar/config';
 
 const PAGE_VERTICAL_MARGIN = 5;
 const ROW_GAP = 1;
@@ -48,6 +48,13 @@ function createStyles(config: CalendarPdfConfig, columns: number, theme: ColorTh
       color: theme.accent,
       textDecoration: 'none',
       textTransform: 'capitalize',
+    },
+    quarterSubtitle: {
+      fontSize: 14,
+      color: theme.textMuted,
+      textAlign: 'center',
+      marginTop: 2,
+      marginBottom: 10,
     },
     separator: {
       padding: '0 6',
@@ -127,12 +134,24 @@ class YearOverviewPage extends React.Component<YearOverviewPageProps> {
   }
 
   renderTitle() {
-    const { startDate, endDate } = this.props;
+    const { startDate, endDate, config } = this.props;
     if (this.isFullYear()) {
       return this.renderTitlePart(startDate.format('YYYY'), startDate, this.styles.year);
     }
 
     const lastMonth = endDate.subtract(1, 'month');
+    const quarterLabel = getQuarterLabel(config.year, config.month, config.monthCount);
+    if (quarterLabel) {
+      return (
+        <View>
+          {this.renderTitlePart(quarterLabel, startDate, this.styles.year)}
+          <Text style={this.styles.quarterSubtitle}>
+            {startDate.format('MMMM')} – {lastMonth.format('MMMM')}
+          </Text>
+        </View>
+      );
+    }
+
     return (
       <View style={this.styles.titleRange}>
         {this.renderTitlePart(startDate.format('MMMM YYYY'), startDate, this.styles.yearRange)}

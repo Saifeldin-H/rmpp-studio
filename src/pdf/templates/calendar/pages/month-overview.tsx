@@ -41,7 +41,7 @@ function createStyles(config: CalendarPdfConfig, theme: ColorTheme) {
       textTransform: 'uppercase',
       color: theme.accent,
       padding: '10 5',
-      fontSize: 35,
+      fontSize: config.monthCount === 1 ? 30 : 35,
       fontWeight: 'bold',
       marginLeft: 'auto',
     },
@@ -74,7 +74,7 @@ class MonthOverviewPage extends React.Component<MonthOverviewPageProps> {
           <View style={this.styles.page}>
             <View style={this.styles.header}>
               <View style={this.styles.meta}>
-                <Text style={this.styles.title}>{date.format('MMMM')}</Text>
+                <Text style={this.styles.title}>{date.format(config.monthCount === 1 ? 'MMMM YYYY' : 'MMMM')}</Text>
               </View>
               <MiniCalendar
                 date={date}

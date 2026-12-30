@@ -2,7 +2,7 @@ import type { Dayjs } from 'dayjs/esm';
 
 import { getWeekId } from '~/lib/date';
 import type { MiniCalendarLinks } from '~/pdf/primitives/mini-calendar';
-import { isRendered } from '~/pdf/templates/calendar/utils';
+import { isRendered, isRenderedMonth } from '~/pdf/templates/calendar/utils';
 import { byDayOfWeek, type CalendarPdfConfig } from '~/templates/calendar/config';
 
 export function dayPageLink(date: Dayjs, config: CalendarPdfConfig) {
@@ -52,7 +52,7 @@ function findEnabledDayPageLink(date: Dayjs, config: CalendarPdfConfig, step: nu
 
 export function monthOverviewLink(date: Dayjs, config: CalendarPdfConfig): string {
   if (config.isMonthOverviewEnabled) {
-    return isRendered(date.date(1), config) ? 'month-' + date.format('MMYYYY') : '';
+    return isRenderedMonth(date, config) ? 'month-' + date.format('MMYYYY') : '';
   }
 
   const dayLink = findEnabledDayPageLink(date.date(1), config, 1);
@@ -104,7 +104,7 @@ export function createMiniCalendarLinks(config: CalendarPdfConfig): MiniCalendar
   return {
     day: (date) => dayPageLink(date, config),
     month: (date) => monthOverviewLink(date, config),
-    year: () => yearOverviewLink(),
+    year: () => (config.monthCount > 1 ? yearOverviewLink() : ''),
     week: (weekStart) => weekOverviewLink(weekStart, config),
     retrospective: (weekStart) => weekRetrospectiveLink(weekStart, config),
   };

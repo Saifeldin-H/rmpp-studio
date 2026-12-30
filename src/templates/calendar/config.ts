@@ -237,7 +237,25 @@ export function toCalendarPdfConfig(
   };
 }
 
+export function getQuarterLabel(year: number, month: number, monthCount: number): string | null {
+  if (monthCount === 3 && month % 3 === 0) {
+    return `Q${month / 3 + 1} ${year}`;
+  }
+  return null;
+}
+
 export function getCalendarFileName(data: CalendarData): string {
+  if (data.monthCount === 1) {
+    const slug = dayjs.utc({ year: data.year, month: data.month, day: 1 }).format('YYYY-MM-MMMM').toLowerCase();
+    return `${slug}-journal.pdf`;
+  }
+  if (data.monthCount === 3) {
+    if (data.month % 3 === 0) {
+      return `${data.year}-q${data.month / 3 + 1}-journal.pdf`;
+    }
+    const slug = dayjs.utc({ year: data.year, month: data.month, day: 1 }).format('YYYY-MM');
+    return `${slug}-quarter-journal.pdf`;
+  }
   return `recalendar-${data.year}.pdf`;
 }
 
@@ -359,6 +377,46 @@ export function createCalendarPresets(): TemplatePreset<CalendarData>[] {
           }),
           isWeekRetrospectiveEnabled: false,
           weekRetrospectiveItinerary: [],
+        });
+      },
+    },
+    {
+      id: 'month-journal',
+      label: 'Month journal',
+      description:
+        'Single-month journal with month overview, habit tracker, weekly overviews, daily pages, and retrospectives.',
+      variant: 'success',
+      createData: () => {
+        const now = dayjs();
+        return createCalendarData({
+          year: now.year(),
+          month: now.month(),
+          monthCount: 1,
+          isYearNotesEnabled: false,
+          isMonthOverviewEnabled: true,
+          isWeekOverviewEnabled: true,
+          isWeekRetrospectiveEnabled: true,
+          specialDates: [],
+        });
+      },
+    },
+    {
+      id: 'quarter-journal',
+      label: 'Quarter journal',
+      description:
+        '3-month quarterly journal with quarter overview, notes, monthly habit trackers, weekly overviews, daily pages, and retrospectives.',
+      variant: 'outline-primary',
+      createData: () => {
+        const now = dayjs();
+        return createCalendarData({
+          year: now.year(),
+          month: Math.floor(now.month() / 3) * 3,
+          monthCount: 3,
+          isYearNotesEnabled: true,
+          isMonthOverviewEnabled: true,
+          isWeekOverviewEnabled: true,
+          isWeekRetrospectiveEnabled: true,
+          specialDates: [],
         });
       },
     },

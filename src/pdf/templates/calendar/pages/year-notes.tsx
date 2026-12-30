@@ -8,15 +8,18 @@ import { contentStyle, pageStyle } from '~/pdf/styles';
 import { yearNotesLink, yearOverviewLink } from '~/pdf/templates/calendar/links';
 import type { CalendarPageProps } from '~/pdf/templates/calendar/types';
 import { splitItemsByPages } from '~/pdf/templates/calendar/utils';
+import { getQuarterLabel } from '~/templates/calendar/config';
 
 class YearNotesPage extends React.Component<CalendarPageProps> {
   theme = getColorTheme(this.props.config.colorTheme);
+  quarterLabel = getQuarterLabel(this.props.config.year, this.props.config.month, this.props.config.monthCount);
+  isCustomQuarter = !this.quarterLabel && this.props.config.monthCount === 3;
   styles = StyleSheet.create({
     content: contentStyle(this.theme),
     page: pageStyle(this.props.config, this.theme),
     year: {
       flexGrow: 0,
-      fontSize: 55,
+      fontSize: this.isCustomQuarter ? 42 : 55,
       fontWeight: 'bold',
       textAlign: 'center',
       color: this.theme.accent,
@@ -28,12 +31,17 @@ class YearNotesPage extends React.Component<CalendarPageProps> {
   render() {
     const { config, date } = this.props;
     const itemsByPage = splitItemsByPages(config.yearNotesItinerary);
+    const title =
+      this.quarterLabel ??
+      (this.isCustomQuarter
+        ? `${date.format('MMM')} - ${date.add(2, 'months').format('MMM YYYY')}`
+        : date.format('YYYY'));
     return (
       <>
         <Page id={yearNotesLink(date)} size={getPageSizeInPoints(config)} wrap={false}>
           <View style={this.styles.page}>
             <Link src={'#' + yearOverviewLink()} style={this.styles.year}>
-              {date.format('YYYY')}
+              {title}
             </Link>
             <View style={this.styles.content}>
               <Itinerary date={date} items={itemsByPage[0]} lineSettings={config} colorTheme={this.theme} />

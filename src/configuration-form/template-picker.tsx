@@ -1,7 +1,6 @@
 import React from 'react';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
-import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
@@ -192,6 +191,7 @@ class TemplatePicker extends React.PureComponent<TemplatePickerProps, TemplatePi
     return (
       <OverlayTrigger key={preset.id} placement="bottom" overlay={<Tooltip>{preset.description}</Tooltip>}>
         <Button
+          size="sm"
           variant={preset.variant || 'outline-secondary'}
           onClick={() => this.props.onPresetApply(preset.createData())}
         >
@@ -230,10 +230,8 @@ class TemplatePicker extends React.PureComponent<TemplatePickerProps, TemplatePi
         {activeTemplate.presets.length > 0 && (
           <div>
             <Form.Label className="mt-0">{t('configuration.selector.template.label')}</Form.Label>
-            <div className="mt-1">
-              <ButtonGroup aria-label="Template presets">
-                {activeTemplate.presets.map(this.renderPresetButton)}
-              </ButtonGroup>
+            <div className="d-flex flex-wrap gap-2 mt-1" role="group" aria-label="Template presets">
+              {activeTemplate.presets.map(this.renderPresetButton)}
             </div>
           </div>
         )}
